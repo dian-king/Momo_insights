@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;}
+  .thumb{transition:transform .18s ease, box-shadow .18s ease;}
+  .thumb:hover{transform:translateY(-3px);box-shadow:0 12px 26px -12px rgba(12,20,40,.32);}
+</style>
+</helmet>
+<div style="min-height:100vh;width:max-content;min-width:100%;box-sizing:border-box;background:#e8e8ea;font-family:'Geist',system-ui,-apple-system,sans-serif;padding:44px 48px 64px;color:#14171c;">
+
+  <!-- header -->
+  <div style="max-width:1160px;margin:0 auto 32px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;">
+    <div>
+      <div style="display:flex;align-items:center;gap:11px;">
+        <div style="width:30px;height:30px;border-radius:9px;background:#0c3050;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;">M</div>
+        <div style="font-size:23px;font-weight:700;letter-spacing:-.5px;">MoMo Insights</div>
+      </div>
+      <div style="font-size:13.5px;color:#7d828b;margin-top:9px;max-width:560px;line-height:1.5;">Personal spending reports from MTN Mobile Money SMS. Tap through the live prototype on the left, or jump to any screen from the gallery.</div>
+    </div>
+    <button onClick="{{ onRestart }}" style="flex:none;border:1px solid #d4d6da;background:#fff;color:#3a3f47;border-radius:11px;padding:10px 16px;font-size:13.5px;font-weight:600;font-family:'Geist';cursor:pointer;display:flex;align-items:center;gap:7px;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 12a8.5 8.5 0 1 1 2.5 6"></path><path d="M5 21v-5h5"></path></svg>
+      Restart flow
+    </button>
+  </div>
+
+  <div style="display:flex;gap:56px;align-items:flex-start;max-width:1160px;margin:0 auto;">
+
+    <!-- INTERACTIVE PHONE -->
+    <div style="flex:none;">
+      <div style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9398a0;font-weight:600;font-family:'Geist Mono';margin-bottom:15px;">Live prototype</div>
+      <div style="position:relative;background:#0c0e11;border-radius:54px;padding:13px;box-shadow:0 34px 64px -22px rgba(12,20,40,.5),0 10px 24px rgba(0,0,0,.16);">
+        <div style="position:relative;width:390px;height:844px;border-radius:42px;overflow:hidden;background:#fff;">
+          <dc-import name="MoMoScreen" screen="{{ mainScreen }}" s="{{ mainState }}" h="{{ h }}" mini="{{ false }}" hint-size="390px,844px" style="display:block;width:390px;height:844px;"></dc-import>
+          <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#0c0e11;border-radius:14px;z-index:5;pointer-events:none;"></div>
+        </div>
+      </div>
+      <div style="margin-top:16px;font-size:12.5px;color:#9398a0;text-align:center;max-width:416px;line-height:1.5;">Everything is tappable — onboarding, the scan, merchant tagging, unlock, and the bottom tabs.</div>
+    </div>
+
+    <!-- GALLERY -->
+    <div style="flex:1;min-width:0;">
+      <div style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9398a0;font-weight:600;font-family:'Geist Mono';margin-bottom:15px;">All screens · tap to jump</div>
+      <div style="display:grid;grid-template-columns:repeat(3,124px);gap:26px 22px;">
+        <sc-for list="{{ thumbs }}" as="t" hint-placeholder-count="10">
+          <div onClick="{{ t.onClick }}" style="cursor:pointer;">
+            <div class="thumb" style="width:124px;height:268px;border:1px solid #d7d9dd;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.07);">
+              <div style="width:390px;height:844px;transform:scale(0.3179);transform-origin:top left;pointer-events:none;">
+                <dc-import name="MoMoScreen" screen="{{ t.screen }}" s="{{ t.s }}" h="{{ h }}" mini="{{ true }}" hint-size="390px,844px" style="display:block;width:390px;height:844px;"></dc-import>
+              </div>
+            </div>
+            <div style="font-size:12px;color:#6b7079;font-weight:500;text-align:center;margin-top:9px;">{{ t.label }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { screen: 'onboarding', onbStep: 0, scanProgress: 0, chatStep: 0, chatAnswers: [], chatSomethingElse: false, chatInput: '', selectedLang: 'en', unlocked: false, tab: 'home', sub: null };
+  scanTimer = null;
+
+  componentWillUnmount() { if (this.scanTimer) clearInterval(this.scanTimer); }
+
+  startScan() {
+    if (this.scanTimer) clearInterval(this.scanTimer);
+    this.setState({ screen: 'scanning', scanProgress: 0 });
+    this.scanTimer = setInterval(() => {
+      this.setState((s) => ({ scanProgress: Math.min(100, s.scanProgress + (s.scanProgress > 82 ? 3 : 6)) }));
+    }, 95);
+  }
+
+  componentDidUpdate(_p, prev) {
+    if (this.state.screen === 'scanning' && this.state.scanProgress >= 100 && prev.scanProgress < 100) {
+      if (this.scanTimer) { clearInterval(this.scanTimer); this.scanTimer = null; }
+      setTimeout(() => {
+        if (this.state.screen === 'scanning') this.setState({ screen: 'chat', chatStep: 0, chatAnswers: [], chatSomethingElse: false, chatInput: '' });
+      }, 700);
+    }
+  }
+
+  reset(extra) {
+    if (this.scanTimer) { clearInterval(this.scanTimer); this.scanTimer = null; }
+    this.setState(Object.assign({ screen: 'onboarding', onbStep: 0, scanProgress: 0, chatStep: 0, chatAnswers: [], chatSomethingElse: false, chatInput: '', selectedLang: 'en', unlocked: false, tab: 'home', sub: null }, extra || {}));
+  }
+
+  goto(live) {
+    if (live.screen === 'scanning') { this.startScan(); return; }
+    this.reset(live);
+  }
+
+  renderVals() {
+    const st = this.state;
+    let mainScreen = st.screen;
+    if (st.screen === 'app') mainScreen = st.sub || st.tab;
+
+    const h = {
+      next: () => this.setState((s) => ({ onbStep: Math.min(3, s.onbStep + 1) })),
+      back: () => this.setState((s) => ({ onbStep: Math.max(0, s.onbStep - 1) })),
+      scan: () => this.startScan(),
+      chip: (i, label) => {
+        if (label === 'Something else') {
+          this.setState({ chatSomethingElse: true, chatInput: '' });
+        } else {
+          this.setState((s) => {
+            const a = s.chatAnswers.slice(); a[i] = label;
+            return { chatAnswers: a, chatStep: Math.max(s.chatStep, i + 1), chatSomethingElse: false };
+          });
+        }
+      },
+      setInput: (val) => this.setState({ chatInput: val }),
+      confirmInput: () => this.setState((s) => {
+        const a = s.chatAnswers.slice(); a[s.chatStep] = s.chatInput || 'Other';
+        return { chatAnswers: a, chatStep: s.chatStep + 1, chatSomethingElse: false, chatInput: '' };
+      }),
+      setLang: (code) => this.setState({ selectedLang: code, onbStep: 1 }),
+      toPaywall: () => this.setState({ screen: 'paywall' }),
+      unlock: () => this.setState({ screen: 'app', tab: 'home', sub: null, unlocked: true }),
+      goTab: (t) => this.setState({ screen: 'app', tab: t, sub: null }),
+      openSub: (x) => this.setState({ sub: x }),
+      closeSub: () => this.setState({ sub: null }),
+      restart: () => this.reset()
+    };
+
+    const base = { onbStep: 0, scanProgress: 0, chatStep: 0, chatAnswers: [], chatSomethingElse: false, chatInput: '', selectedLang: 'en', unlocked: false };
+    const mk = (label, cs, cstate, live) => ({
+      label, screen: cs, s: Object.assign({}, base, cstate),
+      onClick: () => this.goto(live)
+    });
+
+    const thumbs = [
+      mk('Language', 'onboarding', { onbStep: 0 }, { screen: 'onboarding', onbStep: 0 }),
+      mk('Onboarding', 'onboarding', { onbStep: 1 }, { screen: 'onboarding', onbStep: 1 }),
+      mk('Scanning', 'scanning', { scanProgress: 64 }, { screen: 'scanning' }),
+      mk('Tagging', 'chat', { chatStep: 1, chatAnswers: ['Local shop'] }, { screen: 'chat', chatStep: 0, chatAnswers: [] }),
+      mk('Paywall', 'paywall', {}, { screen: 'paywall' }),
+      mk('Report', 'home', { unlocked: true }, { screen: 'app', tab: 'home', sub: null, unlocked: true }),
+      mk('Who you paid', 'recipients', { unlocked: true }, { screen: 'app', tab: 'home', sub: 'recipients', unlocked: true }),
+      mk('By week', 'byweek', { unlocked: true }, { screen: 'app', tab: 'home', sub: 'byweek', unlocked: true }),
+      mk('Categories', 'categories', { unlocked: true }, { screen: 'app', tab: 'categories', sub: null, unlocked: true }),
+      mk('Settings', 'settings', { unlocked: true }, { screen: 'app', tab: 'settings', sub: null, unlocked: true })
+    ];
+
+    return { mainScreen, mainState: st, h, thumbs, onRestart: () => this.reset() };
+  }
+}
+</script>
+</body>
+</html>

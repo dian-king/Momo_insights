@@ -1,0 +1,50 @@
+{
+  "expo": {
+    "name": "MoMo Insights",
+    "slug": "momo-insights",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0c3050"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.momoinsights.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0c3050"
+      },
+      "package": "com.momoinsights.app",
+      "permissions": ["android.permission.READ_SMS", "android.permission.RECEIVE_SMS"]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-dev-client",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0c3050",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 120
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "scheme": "momo-insights"
+  }
+}

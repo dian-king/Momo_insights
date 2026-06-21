@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-font-smoothing:antialiased;}
+  @keyframes bubIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes cardIn{from{opacity:0;transform:scale(.93) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+  .scrn{scrollbar-width:none;}
+  .scrn::-webkit-scrollbar{display:none;}
+</style>
+</helmet>
+<div style="width:100%;height:100%;background:#ffffff;color:#14171c;font-family:'Geist',system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;position:relative;overflow:hidden;">
+
+  <!-- STATUS BAR -->
+  <div style="height:46px;flex:0 0 46px;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 28px;">
+    <div style="font-family:'Geist Mono',monospace;font-weight:600;font-size:14px;letter-spacing:.3px;">9:41</div>
+    <div style="display:flex;align-items:center;gap:7px;">
+      <svg width="18" height="12" viewBox="0 0 18 12" fill="#14171c"><rect x="0" y="7" width="3" height="5" rx="1"></rect><rect x="5" y="4" width="3" height="8" rx="1"></rect><rect x="10" y="1.5" width="3" height="10.5" rx="1"></rect><rect x="15" y="0" width="3" height="12" rx="1" opacity="0.3"></rect></svg>
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="#14171c" stroke-width="1.4" stroke-linecap="round"><path d="M1 4.2C4.5 1.2 12.5 1.2 16 4.2"></path><path d="M3.5 6.9C6 4.7 11 4.7 13.5 6.9"></path><path d="M6 9.4C7.3 8.3 9.7 8.3 11 9.4"></path></svg>
+      <div style="display:flex;align-items:center;gap:2px;"><div style="width:22px;height:11px;border:1.4px solid #14171c;border-radius:3px;padding:1.5px;"><div style="width:72%;height:100%;background:#14171c;border-radius:1px;"></div></div><div style="width:1.5px;height:4px;background:#14171c;border-radius:1px;"></div></div>
+    </div>
+  </div>
+
+  <!-- ============ ONBOARDING ============ -->
+  <sc-if value="{{ isOnboarding }}" hint-placeholder-val="{{ true }}">
+  <div class="scrn" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;padding:4px 28px 28px;">
+
+    <!-- STEP 0: LANGUAGE SELECTION -->
+    <sc-if value="{{ onb0 }}">
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:30px;animation:fadeUp .4s ease both;">
+      <div>
+        <div style="width:52px;height:52px;border-radius:16px;background:#0c3050;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;margin-bottom:22px;">M</div>
+        <div style="font-size:30px;font-weight:700;letter-spacing:-.7px;line-height:1.12;">Welcome to<br>MoMo Insights</div>
+        <div style="font-size:15px;color:#80868f;margin-top:12px;line-height:1.5;">Choose your language to get started.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:11px;">
+        <sc-for list="{{ langs }}" as="lang" hint-placeholder-count="3">
+          <button onClick="{{ lang.onTap }}" style="width:100%;text-align:left;border:1.5px solid #e7eaee;background:#fff;border-radius:18px;padding:18px 20px;cursor:pointer;font-family:'Geist';display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <div>
+              <div style="font-size:17px;font-weight:600;color:#14171c;">{{ lang.label }}</div>
+              <div style="font-size:13px;color:#9aa0a8;margin-top:3px;">{{ lang.sub }}</div>
+            </div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c2c7ce" stroke-width="2.2"><path d="M9 6l6 6-6 6"></path></svg>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- STEPS 1–3: SLIDES -->
+    <sc-if value="{{ onbIsSlide }}">
+    <div style="display:flex;justify-content:flex-end;height:26px;align-items:center;">
+      <sc-if value="{{ onbCanSkip }}"><button onClick="{{ onSkip }}" style="border:none;background:none;color:#9aa0a8;font-family:'Geist';font-size:14px;font-weight:500;cursor:pointer;padding:4px;">Skip</button></sc-if>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:34px;min-height:400px;">
+      <div style="height:200px;display:flex;align-items:center;justify-content:center;">
+        <sc-if value="{{ onb1 }}">
+          <div style="position:relative;width:230px;height:160px;">
+            <div style="position:absolute;top:18px;left:30px;width:170px;height:108px;background:#f4f6f8;border:1px solid #e7eaee;border-radius:16px;transform:rotate(-6deg);"></div>
+            <div style="position:absolute;top:8px;left:10px;width:200px;height:120px;background:#fff;border:1px solid #e7eaee;border-radius:18px;box-shadow:0 14px 30px -14px rgba(12,20,40,.28);padding:18px 20px;animation:fadeUp .5s ease both;">
+              <div style="font-size:11px;letter-spacing:.1em;color:#9aa0a8;font-family:'Geist Mono';font-weight:600;">MAY · NET</div>
+              <div style="font-family:'Geist Mono';font-weight:600;font-size:34px;color:#c43f33;margin-top:10px;letter-spacing:-1px;">−20,350</div>
+              <div style="font-size:12px;color:#9aa0a8;margin-top:1px;">RWF</div>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ onb2 }}">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:18px;animation:fadeUp .5s ease both;">
+            <div style="width:88px;height:88px;border-radius:26px;background:#0c3050;display:flex;align-items:center;justify-content:center;">
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path><circle cx="12" cy="15.5" r="1.3" fill="#fff" stroke="none"></circle></svg>
+            </div>
+            <div style="display:flex;gap:7px;">
+              <span style="font-size:11.5px;color:#5b626b;background:#f1f3f5;padding:6px 11px;border-radius:20px;font-weight:500;">No name</span>
+              <span style="font-size:11.5px;color:#5b626b;background:#f1f3f5;padding:6px 11px;border-radius:20px;font-weight:500;">No contacts</span>
+              <span style="font-size:11.5px;color:#5b626b;background:#f1f3f5;padding:6px 11px;border-radius:20px;font-weight:500;">No bank</span>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ onb3 }}">
+          <div style="width:230px;display:flex;flex-direction:column;gap:9px;animation:fadeUp .5s ease both;">
+            <div style="background:#f4f6f8;border-radius:12px;padding:11px 13px;font-family:'Geist Mono';font-size:11px;color:#5b626b;line-height:1.4;">*165*... You have sent 5,000 RWF to <span style="color:#0c3050;font-weight:600;">Patricie</span>. Fee 0.</div>
+            <div style="background:#f4f6f8;border-radius:12px;padding:11px 13px;font-family:'Geist Mono';font-size:11px;color:#5b626b;line-height:1.4;">*165*... Payment of 9,200 RWF to <span style="color:#0c3050;font-weight:600;">SHOP</span> completed.</div>
+            <div style="background:#0c3050;border-radius:12px;padding:11px 13px;font-family:'Geist Mono';font-size:11px;color:#cfe0ee;line-height:1.4;">*165*... 20,000 RWF received from <span style="color:#fff;font-weight:600;">MOKASH</span>.</div>
+          </div>
+        </sc-if>
+      </div>
+      <div>
+        <sc-if value="{{ onb1 }}">
+          <div style="font-size:30px;font-weight:700;letter-spacing:-1px;line-height:1.12;">Your month,<br>finally clear.</div>
+          <div style="font-size:15.5px;color:#80868f;margin-top:14px;line-height:1.5;">MoMo Insights turns the MTN Mobile Money messages already in your inbox into a simple picture of where your money actually went.</div>
+        </sc-if>
+        <sc-if value="{{ onb2 }}">
+          <div style="font-size:30px;font-weight:700;letter-spacing:-1px;line-height:1.12;">Private by design.</div>
+          <div style="font-size:15.5px;color:#80868f;margin-top:14px;line-height:1.5;">Your messages stay on your phone. We never see your name, your contacts, or your bank details — only the patterns in your spending.</div>
+        </sc-if>
+        <sc-if value="{{ onb3 }}">
+          <div style="font-size:30px;font-weight:700;letter-spacing:-1px;line-height:1.12;">Let's read<br>your May.</div>
+          <div style="font-size:15.5px;color:#80868f;margin-top:14px;line-height:1.5;">We'll scan the MoMo messages in your inbox. It takes a few seconds, and nothing is uploaded anywhere.</div>
+        </sc-if>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px;">
+      <div style="display:flex;gap:7px;justify-content:center;">
+        <span style="width:7px;height:7px;border-radius:4px;background:{{ dot0col }};transition:all .3s;"></span>
+        <span style="width:7px;height:7px;border-radius:4px;background:{{ dot1col }};transition:all .3s;"></span>
+        <span style="width:7px;height:7px;border-radius:4px;background:{{ dot2col }};transition:all .3s;"></span>
+      </div>
+      <sc-if value="{{ onbLast }}">
+        <button onClick="{{ onScan }}" style="width:100%;height:56px;background:#0c3050;color:#fff;border:none;border-radius:16px;font-size:16.5px;font-weight:600;font-family:'Geist';cursor:pointer;box-shadow:0 10px 22px -10px rgba(12,48,80,.6);">Scan my May messages</button>
+      </sc-if>
+      <sc-if value="{{ onbNotLast }}">
+        <button onClick="{{ onNext }}" style="width:100%;height:56px;background:#0c3050;color:#fff;border:none;border-radius:16px;font-size:16.5px;font-weight:600;font-family:'Geist';cursor:pointer;">Continue</button>
+      </sc-if>
+    </div>
+    </sc-if>
+
+  </div>
+  </sc-if>
+
+  <!-- ============ SCANNING ============ -->
+  <sc-if value="{{ isScanning }}">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:28px;gap:32px;">
+    <div style="position:relative;width:176px;height:176px;border-radius:50%;background:{{ ringBg }};display:flex;align-items:center;justify-content:center;transition:background .15s linear;">
+      <div style="width:142px;height:142px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;">
+        <div style="font-family:'Geist Mono';font-weight:600;font-size:40px;color:#0c3050;line-height:1;letter-spacing:-1px;">{{ scanPct }}<span style="font-size:18px;">%</span></div>
+        <div style="font-size:12.5px;color:#9aa0a8;">{{ scanCount }} of 75</div>
+      </div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-size:20px;font-weight:600;letter-spacing:-.3px;">Reading your May messages</div>
+      <div style="font-size:14.5px;color:#80868f;margin-top:5px;min-height:21px;">{{ scanStatus }}</div>
+    </div>
+    <div style="width:230px;display:flex;flex-direction:column;gap:13px;margin-top:4px;">
+      <div style="display:flex;align-items:center;gap:11px;font-size:14px;color:{{ s1col }};"><sc-if value="{{ sStep1 }}"><span style="width:20px;height:20px;border-radius:50%;background:#0c3050;display:flex;align-items:center;justify-content:center;flex:none;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4"><path d="M5 13l4 4L19 7"></path></svg></span></sc-if><sc-if value="{{ sStep1n }}"><span style="width:20px;height:20px;border-radius:50%;border:2px solid #e2e5e9;flex:none;"></span></sc-if>Read your inbox</div>
+      <div style="display:flex;align-items:center;gap:11px;font-size:14px;color:{{ s2col }};"><sc-if value="{{ sStep2 }}"><span style="width:20px;height:20px;border-radius:50%;background:#0c3050;display:flex;align-items:center;justify-content:center;flex:none;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4"><path d="M5 13l4 4L19 7"></path></svg></span></sc-if><sc-if value="{{ sStep2n }}"><span style="width:20px;height:20px;border-radius:50%;border:2px solid #e2e5e9;flex:none;"></span></sc-if>Found 75 transactions</div>
+      <div style="display:flex;align-items:center;gap:11px;font-size:14px;color:{{ s3col }};"><sc-if value="{{ sStep3 }}"><span style="width:20px;height:20px;border-radius:50%;background:#0c3050;display:flex;align-items:center;justify-content:center;flex:none;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4"><path d="M5 13l4 4L19 7"></path></svg></span></sc-if><sc-if value="{{ sStep3n }}"><span style="width:20px;height:20px;border-radius:50%;border:2px solid #e2e5e9;flex:none;"></span></sc-if>Sorted into categories</div>
+      <div style="display:flex;align-items:center;gap:11px;font-size:14px;color:{{ s4col }};"><sc-if value="{{ sStep4 }}"><span style="width:20px;height:20px;border-radius:50%;background:#0c3050;display:flex;align-items:center;justify-content:center;flex:none;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4"><path d="M5 13l4 4L19 7"></path></svg></span></sc-if><sc-if value="{{ sStep4n }}"><span style="width:20px;height:20px;border-radius:50%;border:2px solid #e2e5e9;flex:none;"></span></sc-if>Spotted your regulars</div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ TAGGING / CARD GAME ============ -->
+  <sc-if value="{{ isChat }}">
+  <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+
+    <!-- progress header -->
+    <div style="padding:10px 24px 16px;border-bottom:1px solid #f0f1f3;">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div style="font-size:13.5px;font-weight:600;color:#5b626b;">Tag your merchants</div>
+        <div style="font-family:'Geist Mono';font-size:13px;color:#9aa0a8;">{{ chatProgressLabel }}</div>
+      </div>
+      <div style="height:5px;background:#eef0f2;border-radius:3px;margin-top:10px;overflow:hidden;">
+        <div style="height:100%;background:#0c3050;border-radius:3px;width:{{ chatProgressPct }}%;transition:width .5s ease;"></div>
+      </div>
+    </div>
+
+    <!-- active card -->
+    <sc-if value="{{ chatNotDone }}">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 24px 14px;gap:20px;">
+
+      <!-- merchant card -->
+      <div style="width:100%;background:#fff;border:1.5px solid #eaecf0;border-radius:26px;padding:28px 24px 24px;text-align:center;box-shadow:0 10px 28px -14px rgba(12,20,40,.2);animation:cardIn .38s cubic-bezier(.22,.86,.38,1) both;">
+        <div style="width:82px;height:82px;border-radius:50%;background:#eef2f6;color:#0c3050;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:36px;margin:0 auto 16px;">{{ currentInitial }}</div>
+        <div style="font-size:27px;font-weight:700;letter-spacing:-.5px;line-height:1.1;">{{ currentName }}</div>
+        <div style="font-size:13.5px;color:#9aa0a8;margin-top:8px;font-family:'Geist Mono';">{{ currentStats }}</div>
+      </div>
+
+      <!-- category grid -->
+      <sc-if value="{{ chatNotSomethingElse }}">
+      <div style="width:100%;display:grid;grid-template-columns:1fr 1fr;gap:11px;">
+        <button onClick="{{ onCatLocalShop }}" style="border:1.5px solid #e7eaee;background:#fff;border-radius:18px;padding:16px 12px;cursor:pointer;font-family:'Geist';display:flex;flex-direction:column;align-items:center;gap:9px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0c3050" stroke-width="1.7" stroke-linecap="round"><path d="M3 9l1-6h16l1 6"></path><path d="M3 9h18v12H3z"></path><path d="M9 21v-6h6v6"></path></svg>
+          <span style="font-size:13.5px;font-weight:600;color:#14171c;">Local shop</span>
+        </button>
+        <button onClick="{{ onCatFamily }}" style="border:1.5px solid #e7eaee;background:#fff;border-radius:18px;padding:16px 12px;cursor:pointer;font-family:'Geist';display:flex;flex-direction:column;align-items:center;gap:9px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0c3050" stroke-width="1.7" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <span style="font-size:13.5px;font-weight:600;color:#14171c;">Family</span>
+        </button>
+        <button onClick="{{ onCatFriend }}" style="border:1.5px solid #e7eaee;background:#fff;border-radius:18px;padding:16px 12px;cursor:pointer;font-family:'Geist';display:flex;flex-direction:column;align-items:center;gap:9px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0c3050" stroke-width="1.7" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <span style="font-size:13.5px;font-weight:600;color:#14171c;">Friend</span>
+        </button>
+        <button onClick="{{ onCatSomethingElse }}" style="border:1.5px solid #e7eaee;background:#fff;border-radius:18px;padding:16px 12px;cursor:pointer;font-family:'Geist';display:flex;flex-direction:column;align-items:center;gap:9px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0c3050" stroke-width="1.7" stroke-linecap="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+          <span style="font-size:13.5px;font-weight:600;color:#14171c;">Something else</span>
+        </button>
+      </div>
+      </sc-if>
+
+      <!-- something else input -->
+      <sc-if value="{{ chatSomethingElse }}">
+      <div style="width:100%;display:flex;flex-direction:column;gap:12px;animation:fadeUp .25s ease both;">
+        <div style="font-size:15px;font-weight:500;text-align:center;color:#5b626b;">What is {{ currentName }} to you?</div>
+        <input onChange="{{ onInputChange }}" placeholder="e.g. My landlord, work colleague…" style="width:100%;height:52px;border:1.5px solid #d7dbe0;border-radius:14px;padding:0 16px;font-size:15px;font-family:'Geist';outline:none;color:#14171c;background:#fff;" />
+        <button onClick="{{ onConfirmInput }}" style="width:100%;height:52px;background:#0c3050;color:#fff;border:none;border-radius:14px;font-size:15.5px;font-weight:600;font-family:'Geist';cursor:pointer;box-shadow:0 8px 18px -8px rgba(12,48,80,.5);">Save</button>
+      </div>
+      </sc-if>
+
+    </div>
+    </sc-if>
+
+    <!-- all done -->
+    <sc-if value="{{ chatDone }}">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 28px 18px;gap:20px;text-align:center;animation:fadeUp .35s ease both;">
+      <div style="width:80px;height:80px;border-radius:50%;background:#0c3050;display:flex;align-items:center;justify-content:center;">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M5 13l4 4L19 7"></path></svg>
+      </div>
+      <div>
+        <div style="font-size:27px;font-weight:700;letter-spacing:-.5px;">All tagged!</div>
+        <div style="font-size:15px;color:#80868f;margin-top:10px;line-height:1.55;">We've got what we need.<br>Your May report is almost ready.</div>
+      </div>
+      <button onClick="{{ onSeeReport }}" style="width:100%;height:56px;background:#0c3050;color:#fff;border:none;border-radius:16px;font-size:16px;font-weight:600;font-family:'Geist';cursor:pointer;margin-top:4px;box-shadow:0 10px 22px -10px rgba(12,48,80,.6);">See my May report</button>
+    </div>
+    </sc-if>
+
+    <div style="padding:12px 22px 14px;border-top:1px solid #f0f1f3;text-align:center;font-size:12px;color:#9aa0a8;line-height:1.45;">We'll remember this for next month, so you won't have to do this again.</div>
+  </div>
+  </sc-if>
+
+  <!-- ============ PAYWALL ============ -->
+  <sc-if value="{{ isPaywall }}">
+  <div class="scrn" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;">
+    <div style="position:relative;padding:16px 20px 4px;">
+      <div style="filter:blur(5px);opacity:.9;pointer-events:none;user-select:none;">
+        <div style="font-size:11.5px;letter-spacing:.12em;color:#9aa0a8;font-weight:600;font-family:'Geist Mono';">YOUR REPORT · MAY 2026</div>
+        <div style="display:flex;gap:9px;margin-top:12px;">
+          <div style="flex:1;border:1px solid #ececee;border-radius:14px;padding:12px;"><div style="font-size:11px;color:#80868f;">Money in</div><div style="font-family:'Geist Mono';font-weight:600;font-size:16px;margin-top:6px;">162,100</div></div>
+          <div style="flex:1;border:1px solid #ececee;border-radius:14px;padding:12px;"><div style="font-size:11px;color:#80868f;">Money out</div><div style="font-family:'Geist Mono';font-weight:600;font-size:16px;margin-top:6px;">182,450</div></div>
+          <div style="flex:1;border:1px solid #f3dcd9;background:#fdf4f3;border-radius:14px;padding:12px;"><div style="font-size:11px;color:#80868f;">Net</div><div style="font-family:'Geist Mono';font-weight:600;font-size:16px;margin-top:6px;color:#c43f33;">−20,350</div></div>
+        </div>
+        <div style="border:1px solid #ececee;border-radius:16px;padding:16px;margin-top:11px;display:flex;align-items:center;gap:16px;">
+          <div style="width:96px;height:96px;border-radius:50%;flex:none;background:conic-gradient(#0c3050 0deg 106deg,#356a92 106deg 201deg,#5a8fb4 201deg 276deg,#88b3d0 276deg 351deg,#b9d2e3 351deg 360deg);"></div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:8px;"><div style="height:9px;background:#eef0f2;border-radius:5px;width:90%;"></div><div style="height:9px;background:#eef0f2;border-radius:5px;width:70%;"></div><div style="height:9px;background:#eef0f2;border-radius:5px;width:80%;"></div></div>
+        </div>
+      </div>
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+        <div style="width:58px;height:58px;border-radius:50%;background:#0c3050;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 26px -8px rgba(12,48,80,.55);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path></svg>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:8px;padding:22px 24px 26px;">
+      <div style="font-size:24px;font-weight:700;letter-spacing:-.6px;">Your May report is ready.</div>
+      <div style="font-size:14.5px;color:#80868f;margin-top:7px;line-height:1.5;">A clear, honest breakdown of where your money went this month.</div>
+      <div style="margin:22px 0 8px;display:flex;flex-direction:column;gap:15px;">
+        <div style="display:flex;align-items:center;gap:12px;"><span style="width:22px;height:22px;border-radius:50%;background:#eef2f6;display:flex;align-items:center;justify-content:center;flex:none;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0c3050" stroke-width="3"><path d="M5 13l4 4L19 7"></path></svg></span><span style="font-size:14.5px;color:#2a2e34;">Full category breakdown</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span style="width:22px;height:22px;border-radius:50%;background:#eef2f6;display:flex;align-items:center;justify-content:center;flex:none;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0c3050" stroke-width="3"><path d="M5 13l4 4L19 7"></path></svg></span><span style="font-size:14.5px;color:#2a2e34;">Your biggest spending patterns</span></div>
+        <div style="display:flex;align-items:center;gap:12px;"><span style="width:22px;height:22px;border-radius:50%;background:#eef2f6;display:flex;align-items:center;justify-content:center;flex:none;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0c3050" stroke-width="3"><path d="M5 13l4 4L19 7"></path></svg></span><span style="font-size:14.5px;color:#2a2e34;">See exactly where the month went</span></div>
+      </div>
+      <button onClick="{{ onUnlock }}" style="width:100%;height:58px;background:#0c3050;color:#fff;border:none;border-radius:16px;font-size:16.5px;font-weight:600;font-family:'Geist';cursor:pointer;margin-top:20px;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 12px 26px -10px rgba(12,48,80,.6);">Unlock for <span style="font-family:'Geist Mono';font-weight:600;">1,000</span> RWF</button>
+      <div style="margin-top:15px;display:flex;align-items:center;justify-content:center;gap:9px;">
+        <span style="font-size:12.5px;color:#9aa0a8;">Pay with</span>
+        <span style="display:inline-flex;align-items:center;gap:6px;background:#ffcc00;color:#1a1a1a;padding:6px 11px;border-radius:9px;font-weight:700;font-size:13px;"><span style="width:14px;height:14px;border-radius:50%;background:#1a1a1a;display:inline-block;"></span>MoMo</span>
+        <span style="font-size:12.5px;color:#9aa0a8;">MTN Mobile Money</span>
+      </div>
+      <div style="text-align:center;font-size:11.5px;color:#b7bcc2;margin-top:12px;">One-time payment · No subscription · Cancel nothing</div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ HOME / REPORT ============ -->
+  <sc-if value="{{ isHome }}">
+  <div class="scrn" style="flex:1;overflow-y:auto;padding:4px 20px 18px;">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin:6px 0 18px;">
+      <div>
+        <div style="font-size:11.5px;letter-spacing:.12em;color:#9aa0a8;font-weight:600;font-family:'Geist Mono';">YOUR REPORT</div>
+        <div style="font-size:27px;font-weight:700;letter-spacing:-.6px;margin-top:3px;">May 2026</div>
+      </div>
+      <div style="width:40px;height:40px;border-radius:50%;background:#eef2f6;color:#0c3050;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;">Mu</div>
+    </div>
+    <div style="display:flex;gap:9px;margin-bottom:11px;">
+      <div style="flex:1;border:1px solid #ececee;border-radius:15px;padding:13px 12px;"><div style="font-size:11.5px;color:#80868f;font-weight:500;">Money in</div><div style="font-family:'Geist Mono';font-weight:600;font-size:17px;margin-top:8px;letter-spacing:-.3px;">162,100</div><div style="font-size:10px;color:#b0b5bc;margin-top:1px;">RWF</div></div>
+      <div style="flex:1;border:1px solid #ececee;border-radius:15px;padding:13px 12px;"><div style="font-size:11.5px;color:#80868f;font-weight:500;">Money out</div><div style="font-family:'Geist Mono';font-weight:600;font-size:17px;margin-top:8px;letter-spacing:-.3px;">182,450</div><div style="font-size:10px;color:#b0b5bc;margin-top:1px;">RWF</div></div>
+      <div style="flex:1;border:1px solid #f3dcd9;background:#fdf4f3;border-radius:15px;padding:13px 12px;"><div style="font-size:11.5px;color:#a86157;font-weight:500;">Net</div><div style="font-family:'Geist Mono';font-weight:600;font-size:17px;margin-top:8px;color:#c43f33;letter-spacing:-.3px;">−20,350</div><div style="font-size:10px;color:#cf9b94;margin-top:1px;">RWF</div></div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;border:1px solid #ececee;border-radius:13px;padding:12px 15px;margin-bottom:20px;"><span style="font-size:13px;color:#5b626b;">Fees paid this month</span><span style="font-family:'Geist Mono';font-weight:600;font-size:14px;">1,270 RWF</span></div>
+    <div style="border:1px solid #ececee;border-radius:18px;padding:18px 16px;margin-bottom:14px;">
+      <div style="font-size:15px;font-weight:600;margin-bottom:16px;">Where it went</div>
+      <div style="display:flex;align-items:center;gap:18px;">
+        <div style="position:relative;width:130px;height:130px;flex:none;border-radius:50%;background:conic-gradient(#0c3050 0deg 105.9deg,#356a92 105.9deg 201deg,#5a8fb4 201deg 276.3deg,#88b3d0 276.3deg 350.9deg,#b9d2e3 350.9deg 355deg,#d8e4ee 355deg 358.9deg,#eef3f7 358.9deg 360deg);">
+          <div style="position:absolute;inset:22px;background:#fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;"><div style="font-family:'Geist Mono';font-weight:600;font-size:18px;color:#0c3050;letter-spacing:-.5px;">182,450</div><div style="font-size:9.5px;color:#9aa0a8;margin-top:1px;">RWF OUT</div></div>
+        </div>
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8.5px;">
+          <div style="display:flex;align-items:center;gap:8px;"><span style="width:9px;height:9px;border-radius:3px;background:#0c3050;flex:none;"></span><span style="flex:1;font-size:12.5px;">Shopping &amp; retail <span style="color:#aab0b7;">29.4%</span></span><span style="font-family:'Geist Mono';font-size:12px;color:#5b626b;">53,700</span></div>
+          <div style="display:flex;align-items:center;gap:8px;"><span style="width:9px;height:9px;border-radius:3px;background:#356a92;flex:none;"></span><span style="flex:1;font-size:12.5px;">Local shop <span style="color:#aab0b7;">26.4%</span></span><span style="font-family:'Geist Mono';font-size:12px;color:#5b626b;">48,200</span></div>
+          <div style="display:flex;align-items:center;gap:8px;"><span style="width:9px;height:9px;border-radius:3px;background:#5a8fb4;flex:none;"></span><span style="flex:1;font-size:12.5px;">Loan repayment <span style="color:#aab0b7;">20.9%</span></span><span style="font-family:'Geist Mono';font-size:12px;color:#5b626b;">38,150</span></div>
+          <div style="display:flex;align-items:center;gap:8px;"><span style="width:9px;height:9px;border-radius:3px;background:#88b3d0;flex:none;"></span><span style="flex:1;font-size:12.5px;">Transfers <span style="color:#aab0b7;">20.7%</span></span><span style="font-family:'Geist Mono';font-size:12px;color:#5b626b;">37,800</span></div>
+          <div style="display:flex;align-items:center;gap:8px;"><span style="width:9px;height:9px;border-radius:3px;background:#b9d2e3;flex:none;"></span><span style="flex:1;font-size:12.5px;">Airtime &amp; data <span style="color:#aab0b7;">1.2%</span></span><span style="font-family:'Geist Mono';font-size:12px;color:#5b626b;">2,100</span></div>
+          <div style="display:flex;align-items:center;gap:8px;"><span style="width:9px;height:9px;border-radius:3px;background:#d8e4ee;flex:none;"></span><span style="flex:1;font-size:12.5px;">Electricity <span style="color:#aab0b7;">1.1%</span></span><span style="font-family:'Geist Mono';font-size:12px;color:#5b626b;">2,000</span></div>
+          <div style="display:flex;align-items:center;gap:8px;"><span style="width:9px;height:9px;border-radius:3px;background:#eef3f7;border:1px solid #e2e8ee;flex:none;"></span><span style="flex:1;font-size:12.5px;">Fuel <span style="color:#aab0b7;">0.3%</span></span><span style="font-family:'Geist Mono';font-size:12px;color:#5b626b;">500</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="background:#f4efe6;border:1px solid #ece2cf;border-radius:18px;padding:17px 18px;margin-bottom:14px;">
+      <div style="font-size:11px;letter-spacing:.15em;font-family:'Geist Mono';font-weight:600;color:#a07f3d;margin-bottom:9px;">THE BIG ONE</div>
+      <div style="font-size:15.5px;line-height:1.55;color:#2c2820;">Without your 2 Mokash loan repayments <span style="font-family:'Geist Mono';font-weight:600;">(38,150 RWF)</span>, your month would have closed <span style="color:#1f8a5b;font-weight:700;font-family:'Geist Mono';">+17,800 RWF</span> positive.</div>
+    </div>
+    <button onClick="{{ onOpenRecipients }}" style="width:100%;text-align:left;border:1px solid #ececee;border-radius:16px;padding:14px 16px;background:#fff;display:flex;align-items:center;gap:14px;cursor:pointer;font-family:'Geist';margin-bottom:11px;">
+      <div style="display:flex;flex:none;"><span style="width:34px;height:34px;border-radius:50%;background:#eef2f6;color:#0c3050;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;border:2px solid #fff;">M</span><span style="width:34px;height:34px;border-radius:50%;background:#dde6ef;color:#0c3050;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;border:2px solid #fff;margin-left:-12px;">P</span></div>
+      <div style="flex:1;min-width:0;"><div style="font-size:14.5px;font-weight:600;">Who you paid most</div><div style="font-size:12.5px;color:#80868f;margin-top:2px;">Mokash, Patricie &amp; 4 others</div></div>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c2c7ce" stroke-width="2.2"><path d="M9 6l6 6-6 6"></path></svg>
+    </button>
+    <button onClick="{{ onOpenWeek }}" style="width:100%;text-align:left;border:1px solid #ececee;border-radius:16px;padding:14px 16px;background:#fff;display:flex;align-items:center;gap:14px;cursor:pointer;font-family:'Geist';">
+      <div style="display:flex;align-items:flex-end;gap:3px;height:30px;flex:none;"><span style="width:6px;height:14px;background:#b9d2e3;border-radius:2px;"></span><span style="width:6px;height:19px;background:#b9d2e3;border-radius:2px;"></span><span style="width:6px;height:12px;background:#b9d2e3;border-radius:2px;"></span><span style="width:6px;height:30px;background:#0c3050;border-radius:2px;"></span><span style="width:6px;height:9px;background:#b9d2e3;border-radius:2px;"></span></div>
+      <div style="flex:1;min-width:0;"><div style="font-size:14.5px;font-weight:600;">Spending by week</div><div style="font-size:12.5px;color:#80868f;margin-top:2px;">Week 4 was your biggest</div></div>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c2c7ce" stroke-width="2.2"><path d="M9 6l6 6-6 6"></path></svg>
+    </button>
+  </div>
+  </sc-if>
+
+  <!-- ============ RECIPIENTS ============ -->
+  <sc-if value="{{ isRecipients }}">
+  <div class="scrn" style="flex:1;overflow-y:auto;">
+    <div style="display:flex;align-items:center;gap:12px;padding:4px 18px 14px;border-bottom:1px solid #f0f1f3;">
+      <button onClick="{{ onBackSub }}" style="width:34px;height:34px;border:none;background:#f4f6f8;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14171c" stroke-width="2.2"><path d="M15 6l-6 6 6 6"></path></svg></button>
+      <div><div style="font-size:17px;font-weight:700;letter-spacing:-.3px;">Who you paid most</div><div style="font-size:12.5px;color:#80868f;">May 2026 · 6 people</div></div>
+    </div>
+    <div style="padding:6px 18px 16px;">
+      <div style="display:flex;align-items:center;gap:13px;padding:13px 2px;border-bottom:1px solid #f4f5f6;"><div style="width:42px;height:42px;border-radius:50%;background:#eef2f6;color:#0c3050;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:none;">M</div><div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:600;">Mokash</div><div style="font-size:12.5px;color:#80868f;margin-top:3px;">2 payments · <span style="background:#f1f3f5;color:#5b626b;padding:2px 8px;border-radius:7px;font-size:11px;font-weight:500;">Loan repayment</span></div></div><div style="text-align:right;flex:none;"><div style="font-family:'Geist Mono';font-size:15px;font-weight:600;">38,150</div><div style="font-size:10px;color:#b0b5bc;">RWF</div></div></div>
+      <div style="display:flex;align-items:center;gap:13px;padding:13px 2px;border-bottom:1px solid #f4f5f6;"><div style="width:42px;height:42px;border-radius:50%;background:#eef2f6;color:#0c3050;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:none;">P</div><div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:600;">Patricie</div><div style="font-size:12.5px;color:#80868f;margin-top:3px;">10 payments · <span style="background:#f1f3f5;color:#5b626b;padding:2px 8px;border-radius:7px;font-size:11px;font-weight:500;">Local shop</span></div></div><div style="text-align:right;flex:none;"><div style="font-family:'Geist Mono';font-size:15px;font-weight:600;">20,600</div><div style="font-size:10px;color:#b0b5bc;">RWF</div></div></div>
+      <div style="display:flex;align-items:center;gap:13px;padding:13px 2px;border-bottom:1px solid #f4f5f6;"><div style="width:42px;height:42px;border-radius:50%;background:#eef2f6;color:#0c3050;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:none;">E</div><div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:600;">Esperance</div><div style="font-size:12.5px;color:#80868f;margin-top:3px;">8 payments · <span style="background:#f1f3f5;color:#5b626b;padding:2px 8px;border-radius:7px;font-size:11px;font-weight:500;">Family</span></div></div><div style="text-align:right;flex:none;"><div style="font-family:'Geist Mono';font-size:15px;font-weight:600;">14,600</div><div style="font-size:10px;color:#b0b5bc;">RWF</div></div></div>
+      <div style="display:flex;align-items:center;gap:13px;padding:13px 2px;border-bottom:1px solid #f4f5f6;"><div style="width:42px;height:42px;border-radius:50%;background:#eef2f6;color:#0c3050;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:none;">A</div><div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:600;">Aline</div><div style="font-size:12.5px;color:#80868f;margin-top:3px;">6 payments · <span style="background:#f1f3f5;color:#5b626b;padding:2px 8px;border-radius:7px;font-size:11px;font-weight:500;">Local shop</span></div></div><div style="text-align:right;flex:none;"><div style="font-family:'Geist Mono';font-size:15px;font-weight:600;">11,200</div><div style="font-size:10px;color:#b0b5bc;">RWF</div></div></div>
+      <div style="display:flex;align-items:center;gap:13px;padding:13px 2px;border-bottom:1px solid #f4f5f6;"><div style="width:42px;height:42px;border-radius:50%;background:#eef2f6;color:#0c3050;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:none;">J</div><div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:600;">JMV</div><div style="font-size:12.5px;color:#80868f;margin-top:3px;">5 payments · <span style="background:#f1f3f5;color:#5b626b;padding:2px 8px;border-radius:7px;font-size:11px;font-weight:500;">Friend</span></div></div><div style="text-align:right;flex:none;"><div style="font-family:'Geist Mono';font-size:15px;font-weight:600;">9,400</div><div style="font-size:10px;color:#b0b5bc;">RWF</div></div></div>
+      <div style="display:flex;align-items:center;gap:13px;padding:13px 2px;"><div style="width:42px;height:42px;border-radius:50%;background:#eef2f6;color:#0c3050;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:none;">E</div><div style="flex:1;min-width:0;"><div style="font-size:15px;font-weight:600;">Eric</div><div style="font-size:12.5px;color:#80868f;margin-top:3px;">4 payments · <span style="background:#f1f3f5;color:#5b626b;padding:2px 8px;border-radius:7px;font-size:11px;font-weight:500;">Friend</span></div></div><div style="text-align:right;flex:none;"><div style="font-family:'Geist Mono';font-size:15px;font-weight:600;">7,800</div><div style="font-size:10px;color:#b0b5bc;">RWF</div></div></div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ BY WEEK ============ -->
+  <sc-if value="{{ isByweek }}">
+  <div class="scrn" style="flex:1;overflow-y:auto;">
+    <div style="display:flex;align-items:center;gap:12px;padding:4px 18px 14px;border-bottom:1px solid #f0f1f3;">
+      <button onClick="{{ onBackSub }}" style="width:34px;height:34px;border:none;background:#f4f6f8;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14171c" stroke-width="2.2"><path d="M15 6l-6 6 6 6"></path></svg></button>
+      <div><div style="font-size:17px;font-weight:700;letter-spacing:-.3px;">Spending by week</div><div style="font-size:12.5px;color:#80868f;">182,450 RWF out across 5 weeks</div></div>
+    </div>
+    <div style="padding:24px 22px 16px;">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;height:184px;">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;height:100%;"><div style="font-family:'Geist Mono';font-size:11px;color:#9aa0a8;">31.2k</div><div style="width:100%;height:75px;background:#cdddea;border-radius:7px 7px 0 0;"></div></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;height:100%;"><div style="font-family:'Geist Mono';font-size:11px;color:#9aa0a8;">38.9k</div><div style="width:100%;height:94px;background:#cdddea;border-radius:7px 7px 0 0;"></div></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;height:100%;"><div style="font-family:'Geist Mono';font-size:11px;color:#9aa0a8;">28.9k</div><div style="width:100%;height:70px;background:#cdddea;border-radius:7px 7px 0 0;"></div></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;height:100%;"><div style="font-family:'Geist Mono';font-size:11px;color:#0c3050;font-weight:600;">62.3k</div><div style="width:100%;height:150px;background:#0c3050;border-radius:7px 7px 0 0;"></div></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;height:100%;"><div style="font-family:'Geist Mono';font-size:11px;color:#9aa0a8;">21.2k</div><div style="width:100%;height:51px;background:#cdddea;border-radius:7px 7px 0 0;"></div></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:12px;margin-top:10px;border-top:1px solid #ececee;padding-top:10px;">
+        <div style="flex:1;text-align:center;font-size:11.5px;color:#80868f;">Wk 1</div>
+        <div style="flex:1;text-align:center;font-size:11.5px;color:#80868f;">Wk 2</div>
+        <div style="flex:1;text-align:center;font-size:11.5px;color:#80868f;">Wk 3</div>
+        <div style="flex:1;text-align:center;font-size:11.5px;color:#0c3050;font-weight:600;">Wk 4</div>
+        <div style="flex:1;text-align:center;font-size:11.5px;color:#80868f;">Wk 5</div>
+      </div>
+      <div style="background:#f4efe6;border:1px solid #ece2cf;border-radius:16px;padding:16px 17px;margin-top:22px;">
+        <div style="font-size:11px;letter-spacing:.15em;font-family:'Geist Mono';font-weight:600;color:#a07f3d;margin-bottom:9px;">WEEK 4</div>
+        <div style="font-size:15px;line-height:1.55;color:#2c2820;">Week 4 was your biggest spending week — mostly one <span style="font-family:'Geist Mono';font-weight:600;">38,500 RWF</span> payment to Mokash.</div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ HISTORY ============ -->
+  <sc-if value="{{ isHistory }}">
+  <div class="scrn" style="flex:1;overflow-y:auto;padding:4px 20px 18px;">
+    <div style="margin:6px 0 18px;"><div style="font-size:11.5px;letter-spacing:.12em;color:#9aa0a8;font-weight:600;font-family:'Geist Mono';">PAST MONTHS</div><div style="font-size:27px;font-weight:700;letter-spacing:-.6px;margin-top:3px;">History</div></div>
+    <button onClick="{{ onHome }}" style="width:100%;text-align:left;border:1.5px solid #0c3050;border-radius:16px;padding:15px 16px;background:#fff;cursor:pointer;font-family:'Geist';margin-bottom:11px;display:block;">
+      <div style="display:flex;align-items:center;justify-content:space-between;"><div style="font-size:15.5px;font-weight:600;">May 2026</div><span style="font-size:10.5px;font-weight:600;color:#0c3050;background:#eef2f6;padding:3px 9px;border-radius:20px;">CURRENT</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:9px;"><div style="font-size:12.5px;color:#80868f;font-family:'Geist Mono';">in 162,100 · out 182,450</div><div style="font-family:'Geist Mono';font-weight:600;font-size:15px;color:#c43f33;">−20,350</div></div>
+    </button>
+    <div style="border:1px solid #ececee;border-radius:16px;padding:15px 16px;margin-bottom:11px;"><div style="display:flex;align-items:center;justify-content:space-between;"><div style="font-size:15.5px;font-weight:600;">April 2026</div></div><div style="display:flex;align-items:center;justify-content:space-between;margin-top:9px;"><div style="font-size:12.5px;color:#80868f;font-family:'Geist Mono';">in 174,500 · out 166,100</div><div style="font-family:'Geist Mono';font-weight:600;font-size:15px;color:#1f8a5b;">+8,400</div></div></div>
+    <div style="border:1px solid #ececee;border-radius:16px;padding:15px 16px;margin-bottom:11px;"><div style="display:flex;align-items:center;justify-content:space-between;"><div style="font-size:15.5px;font-weight:600;">March 2026</div></div><div style="display:flex;align-items:center;justify-content:space-between;margin-top:9px;"><div style="font-size:12.5px;color:#80868f;font-family:'Geist Mono';">in 151,300 · out 154,400</div><div style="font-family:'Geist Mono';font-weight:600;font-size:15px;color:#c43f33;">−3,100</div></div></div>
+    <div style="text-align:center;font-size:12.5px;color:#b0b5bc;margin-top:16px;">Re-scan any month from Settings</div>
+  </div>
+  </sc-if>
+
+  <!-- ============ CATEGORIES ============ -->
+  <sc-if value="{{ isCategories }}">
+  <div class="scrn" style="flex:1;overflow-y:auto;padding:4px 20px 18px;">
+    <div style="margin:6px 0 16px;"><div style="font-size:11.5px;letter-spacing:.12em;color:#9aa0a8;font-weight:600;font-family:'Geist Mono';">MERCHANT TAGS</div><div style="font-size:27px;font-weight:700;letter-spacing:-.6px;margin-top:3px;">Categories</div></div>
+    <div style="background:#eef2f6;border-radius:14px;padding:14px 15px;margin-bottom:18px;font-size:13px;color:#2e4258;line-height:1.5;">Tag a merchant once and MoMo Insights remembers. You won't be asked again next month.</div>
+    <div style="display:flex;align-items:center;gap:13px;padding:13px 2px;border-bottom:1px solid #f4f5f6;"><div style="width:38px;height:38px;border-radius:50%;background:#eef2f6;color:#0c3050;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none;">P</div><div style="flex:1;"><div style="font-size:14.5px;font-weight:600;">Patricie</div></div><span style="background:#f1f3f5;color:#5b626b;padding:5px 11px;border-radius:9px;font-size:12px;font-weight:500;">Local shop</span></div>
+    <div style="display:flex;align-items:center;gap:13px;padding:13px 2px;border-bottom:1px solid #f4f5f6;"><div style="width:38px;height:38px;border-radius:50%;background:#eef2f6;color:#0c3050;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none;">E</div><div style="flex:1;"><div style="font-size:14.5px;font-weight:600;">Esperance</div></div><span style="background:#f1f3f5;color:#5b626b;padding:5px 11px;border-radius:9px;font-size:12px;font-weight:500;">Family</span></div>
+    <div style="display:flex;align-items:center;gap:13px;padding:13px 2px;border-bottom:1px solid #f4f5f6;"><div style="width:38px;height:38px;border-radius:50%;background:#eef2f6;color:#0c3050;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none;">J</div><div style="flex:1;"><div style="font-size:14.5px;font-weight:600;">JMV</div></div><span style="background:#f1f3f5;color:#5b626b;padding:5px 11px;border-radius:9px;font-size:12px;font-weight:500;">Friend</span></div>
+    <div style="display:flex;align-items:center;gap:13px;padding:13px 2px;border-bottom:1px solid #f4f5f6;"><div style="width:38px;height:38px;border-radius:50%;background:#eef2f6;color:#0c3050;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none;">M</div><div style="flex:1;"><div style="font-size:14.5px;font-weight:600;">Mokash</div></div><span style="background:#f1f3f5;color:#5b626b;padding:5px 11px;border-radius:9px;font-size:12px;font-weight:500;">Loan repayment</span></div>
+    <div style="display:flex;align-items:center;gap:13px;padding:13px 2px;border-bottom:1px solid #f4f5f6;"><div style="width:38px;height:38px;border-radius:50%;background:#eef2f6;color:#0c3050;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none;">A</div><div style="flex:1;"><div style="font-size:14.5px;font-weight:600;">Aline</div></div><span style="background:#f1f3f5;color:#5b626b;padding:5px 11px;border-radius:9px;font-size:12px;font-weight:500;">Local shop</span></div>
+    <div style="display:flex;align-items:center;gap:13px;padding:13px 2px;"><div style="width:38px;height:38px;border-radius:50%;background:#eef2f6;color:#0c3050;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none;">E</div><div style="flex:1;"><div style="font-size:14.5px;font-weight:600;">Eric</div></div><span style="background:#f1f3f5;color:#5b626b;padding:5px 11px;border-radius:9px;font-size:12px;font-weight:500;">Friend</span></div>
+  </div>
+  </sc-if>
+
+  <!-- ============ SETTINGS ============ -->
+  <sc-if value="{{ isSettings }}">
+  <div class="scrn" style="flex:1;overflow-y:auto;padding:4px 20px 18px;">
+    <div style="margin:6px 0 16px;"><div style="font-size:11.5px;letter-spacing:.12em;color:#9aa0a8;font-weight:600;font-family:'Geist Mono';">PREFERENCES</div><div style="font-size:27px;font-weight:700;letter-spacing:-.6px;margin-top:3px;">Settings</div></div>
+    <div style="background:#eef2f6;border-radius:16px;padding:16px;margin-bottom:18px;display:flex;gap:13px;align-items:flex-start;">
+      <div style="width:38px;height:38px;border-radius:11px;background:#0c3050;display:flex;align-items:center;justify-content:center;flex:none;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path></svg></div>
+      <div><div style="font-size:14.5px;font-weight:600;color:#1d2c3c;">Private by design</div><div style="font-size:12.5px;color:#4a5a6b;margin-top:3px;line-height:1.45;">Your messages are read on this device only. Nothing is ever uploaded.</div></div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:15px 2px;border-bottom:1px solid #f4f5f6;"><span style="font-size:14.5px;">Language</span><span style="font-size:13px;color:#80868f;">{{ selectedLang }}</span></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:15px 2px;border-bottom:1px solid #f4f5f6;"><span style="font-size:14.5px;">Re-scan messages</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c2c7ce" stroke-width="2.2"><path d="M9 6l6 6-6 6"></path></svg></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:15px 2px;border-bottom:1px solid #f4f5f6;"><span style="font-size:14.5px;">Payment method</span><span style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#80868f;"><span style="background:#ffcc00;color:#1a1a1a;padding:3px 8px;border-radius:6px;font-weight:700;font-size:11px;">MoMo</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c2c7ce" stroke-width="2.2"><path d="M9 6l6 6-6 6"></path></svg></span></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:15px 2px;border-bottom:1px solid #f4f5f6;"><span style="font-size:14.5px;">Notifications</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c2c7ce" stroke-width="2.2"><path d="M9 6l6 6-6 6"></path></svg></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:15px 2px;"><span style="font-size:14.5px;">About MoMo Insights</span><span style="font-size:12.5px;color:#b0b5bc;font-family:'Geist Mono';">v1.0</span></div>
+    <button onClick="{{ onRestart }}" style="width:100%;margin-top:22px;height:50px;border:1.5px solid #e2e5e9;background:#fff;color:#5b626b;border-radius:14px;font-size:14.5px;font-weight:600;font-family:'Geist';cursor:pointer;">Start the demo over</button>
+  </div>
+  </sc-if>
+
+  <!-- ============ BOTTOM NAV ============ -->
+  <sc-if value="{{ showNav }}">
+  <div style="flex:0 0 auto;display:flex;border-top:1px solid #eceef0;padding:8px 6px 16px;background:#fff;">
+    <button onClick="{{ onHome }}" style="flex:1;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:{{ navHomeColor }};font-family:'Geist';">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path></svg>
+      <span style="font-size:10.5px;font-weight:500;">Home</span>
+    </button>
+    <button onClick="{{ onHistory }}" style="flex:1;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:{{ navHistoryColor }};font-family:'Geist';">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>
+      <span style="font-size:10.5px;font-weight:500;">History</span>
+    </button>
+    <button onClick="{{ onCats }}" style="flex:1;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:{{ navCatsColor }};font-family:'Geist';">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 4.5h7l9 9-6.5 6.5-9-9z"></path><circle cx="8" cy="8" r="1.3" fill="currentColor" stroke="none"></circle></svg>
+      <span style="font-size:10.5px;font-weight:500;">Categories</span>
+    </button>
+    <button onClick="{{ onSettings }}" style="flex:1;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:{{ navSettingsColor }};font-family:'Geist';">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10"></path><circle cx="17" cy="7" r="2.2"></circle><path d="M20 17H10"></path><circle cx="7" cy="17" r="2.2"></circle></svg>
+      <span style="font-size:10.5px;font-weight:500;">Settings</span>
+    </button>
+  </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844},&quot;screen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;chat&quot;,&quot;options&quot;:[&quot;onboarding&quot;,&quot;scanning&quot;,&quot;chat&quot;,&quot;paywall&quot;,&quot;home&quot;,&quot;recipients&quot;,&quot;byweek&quot;,&quot;history&quot;,&quot;categories&quot;,&quot;settings&quot;],&quot;tsType&quot;:&quot;string&quot;},&quot;s&quot;:{&quot;editor&quot;:null,&quot;default&quot;:{&quot;unlocked&quot;:true,&quot;onbStep&quot;:0,&quot;scanProgress&quot;:64,&quot;chatStep&quot;:1,&quot;chatAnswers&quot;:[&quot;Local shop&quot;],&quot;chatSomethingElse&quot;:false,&quot;chatInput&quot;:&quot;&quot;,&quot;selectedLang&quot;:&quot;en&quot;},&quot;tsType&quot;:&quot;object&quot;},&quot;h&quot;:{&quot;editor&quot;:null,&quot;default&quot;:{},&quot;tsType&quot;:&quot;object&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const screen = this.props.screen || 'home';
+    const s = this.props.s || {};
+    const H = this.props.h || {};
+    const call = (fn, ...a) => () => { if (typeof fn === 'function') fn(...a); };
+    const is = (n) => screen === n;
+
+    // onboarding — step 0=lang, 1-3=slides
+    const step = s.onbStep || 0;
+    const navy = '#0c3050', off = '#d2d6dc';
+
+    const langs = [
+      { label: 'English', sub: 'Continue in English', onTap: call(H.setLang, 'en') },
+      { label: 'Kinyarwanda', sub: 'Komeza mu Kinyarwanda', onTap: call(H.setLang, 'rw') },
+      { label: 'Français', sub: 'Continuer en français', onTap: call(H.setLang, 'fr') }
+    ];
+
+    // scan
+    const sp = Math.max(0, Math.min(100, Math.round(s.scanProgress || 0)));
+    const ringBg = 'conic-gradient(#0c3050 ' + (sp * 3.6) + 'deg, #e9ecef ' + (sp * 3.6) + 'deg 360deg)';
+    const scanStatus = sp < 18 ? 'Reading your MoMo messages…'
+      : sp < 44 ? 'Found 75 transactions…'
+      : sp < 70 ? 'Sorting into categories…'
+      : sp < 93 ? 'Spotting your regular merchants…'
+      : 'Almost done…';
+    const done = (t) => sp >= t;
+    const dcol = (t) => sp >= t ? '#14171c' : '#b0b5bc';
+
+    // tagging cards
+    const exchanges = [
+      { name: 'Patricie', initial: 'P', stats: '10 payments · 20,600 RWF this month' },
+      { name: 'Esperance', initial: 'E', stats: '8 payments · 14,600 RWF this month' },
+      { name: 'JMV', initial: 'J', stats: '5 payments · 9,400 RWF this month' }
+    ];
+    const chatStep = s.chatStep || 0;
+    const chatDone = chatStep >= exchanges.length;
+    const current = exchanges[Math.min(chatStep, exchanges.length - 1)];
+    const chatInput = s.chatInput || '';
+    const chatSomethingElse = !!s.chatSomethingElse;
+    const chatProgressPct = chatDone ? 100 : Math.round((chatStep / exchanges.length) * 100);
+    const chatProgressLabel = chatDone ? 'All tagged!' : (chatStep + 1) + ' of ' + exchanges.length;
+
+    // nav
+    const navActive = ['home', 'history', 'categories', 'settings'].includes(screen) ? screen : 'home';
+    const nc = (n) => navActive === n ? '#0c3050' : '#9aa0a8';
+
+    return {
+      isOnboarding: is('onboarding'), isScanning: is('scanning'), isChat: is('chat'),
+      isPaywall: is('paywall'), isHome: is('home'), isRecipients: is('recipients'),
+      isByweek: is('byweek'), isHistory: is('history'), isCategories: is('categories'),
+      isSettings: is('settings'),
+
+      // onboarding
+      onb0: step === 0, onb1: step === 1, onb2: step === 2, onb3: step === 3,
+      onbLast: step === 3, onbNotLast: step < 3, onbCanSkip: step > 0 && step < 3,
+      onbIsSlide: step >= 1,
+      dot0col: step === 1 ? navy : off, dot1col: step === 2 ? navy : off, dot2col: step === 3 ? navy : off,
+      langs, selectedLang: s.selectedLang || 'en',
+
+      // scan
+      scanPct: sp, scanCount: Math.round(75 * sp / 100), ringBg, scanStatus,
+      sStep1: done(18), sStep1n: !done(18), s1col: dcol(18),
+      sStep2: done(44), sStep2n: !done(44), s2col: dcol(44),
+      sStep3: done(70), sStep3n: !done(70), s3col: dcol(70),
+      sStep4: done(93), sStep4n: !done(93), s4col: dcol(93),
+
+      // tagging
+      chatDone, chatNotDone: !chatDone,
+      currentInitial: current.initial, currentName: current.name, currentStats: current.stats,
+      chatProgressPct, chatProgressLabel,
+      chatSomethingElse, chatNotSomethingElse: !chatSomethingElse,
+      chatInput, chatInputEmpty: !chatInput || !chatInput.trim(),
+      onCatLocalShop: call(H.chip, chatStep, 'Local shop'),
+      onCatFamily: call(H.chip, chatStep, 'Family'),
+      onCatFriend: call(H.chip, chatStep, 'Friend'),
+      onCatSomethingElse: call(H.chip, chatStep, 'Something else'),
+      onInputChange: (e) => { if (H.setInput) H.setInput(e && e.target ? e.target.value : ''); },
+      onConfirmInput: call(H.confirmInput),
+      onSeeReport: call(H.toPaywall),
+
+      // nav
+      showNav: ['home', 'history', 'categories', 'settings'].includes(screen),
+      navHomeColor: nc('home'), navHistoryColor: nc('history'),
+      navCatsColor: nc('categories'), navSettingsColor: nc('settings'),
+
+      onNext: call(H.next), onSkip: call(H.scan), onScan: call(H.scan),
+      onUnlock: call(H.unlock),
+      onOpenRecipients: call(H.openSub, 'recipients'), onOpenWeek: call(H.openSub, 'byweek'),
+      onBackSub: call(H.closeSub),
+      onHome: call(H.goTab, 'home'), onHistory: call(H.goTab, 'history'),
+      onCats: call(H.goTab, 'categories'), onSettings: call(H.goTab, 'settings'),
+      onRestart: call(H.restart)
+    };
+  }
+}
+</script>
+</body>
+</html>
