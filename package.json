@@ -2,6 +2,7 @@
   "name": "momo-insights",
   "main": "expo-router/entry",
   "version": "1.0.0",
+  "packageManager": "yarn@1.22.22",
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
