@@ -22,7 +22,10 @@
         "backgroundColor": "#0c3050"
       },
       "package": "com.momoinsights.app",
-      "permissions": ["android.permission.READ_SMS", "android.permission.RECEIVE_SMS"]
+      "permissions": [
+        "android.permission.READ_SMS",
+        "android.permission.RECEIVE_SMS"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -45,6 +48,12 @@
     "experiments": {
       "typedRoutes": true
     },
-    "scheme": "momo-insights"
+    "scheme": "momo-insights",
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "a713f98c-3c2f-4d16-bb6d-bd12a48efb97"
+      }
+    }
   }
 }
